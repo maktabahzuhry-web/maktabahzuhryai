@@ -1,1 +1,34 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Maktabah Zuhry Universal Studio</title><style>html,body,canvas{margin:0;padding:0;width:100%;height:100%;display:block;overflow:hidden}</style></head><body><script type="module">import init from "./wordcraft-web.js";init();</script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Maktabah Zuhry Universal Studio</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f8f9fa; font-family: sans-serif; }
+    canvas { width: 100%; height: 100%; display: block; position: absolute; top: 0; left: 0; }
+    #status { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #333; z-index: 10; }
+  </style>
+</head>
+<body>
+  <div id="status">Memuat mesin Maktabah Zuhry Universal Studio...<br><small>(Tunggu 10-20 detik untuk pemuatan pertama)</small></div>
+  <canvas id="the_canvas_id"></canvas>
+  <script type="module">
+    import init, * as wasmBindings from './wordcraft-web.js';
+    async function run() {
+      try {
+        await init();
+        document.getElementById('status').style.display = 'none';
+        if (wasmBindings.WebHandle) {
+          const handle = new wasmBindings.WebHandle();
+          await handle.start(document.getElementById('the_canvas_id'));
+        }
+      } catch (e) {
+        document.getElementById('status').innerHTML = '<b>Terjadi kesalahan:</b><br>' + e;
+        console.error(e);
+      }
+    }
+    run();
+  </script>
+</body>
+</html>
