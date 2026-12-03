@@ -1,34 +1,20 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
   <title>Maktabah Zuhry Universal Studio</title>
+  <link data-trunk rel="icon" href="../../assets/app-icon/wordcraft.ico" />
+  <link data-trunk rel="rust" data-bin="wordcraft-web" data-wasm-opt="z" data-weak-refs />
   <style>
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f8f9fa; font-family: sans-serif; }
-    canvas { width: 100%; height: 100%; display: block; position: absolute; top: 0; left: 0; }
-    #status { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #333; z-index: 10; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #e6e6e6; }
+    #wordcraft_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #wordcraft_loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #555; font: 14px system-ui, sans-serif; pointer-events: none; }
   </style>
 </head>
 <body>
-  <div id="status">Memuat mesin Maktabah Zuhry Universal Studio...<br><small>(Tunggu 10-20 detik untuk pemuatan pertama)</small></div>
-  <canvas id="the_canvas_id"></canvas>
-  <script type="module">
-    import init, * as wasmBindings from './wordcraft-web.js';
-    async function run() {
-      try {
-        await init();
-        document.getElementById('status').style.display = 'none';
-        if (wasmBindings.WebHandle) {
-          const handle = new wasmBindings.WebHandle();
-          await handle.start(document.getElementById('the_canvas_id'));
-        }
-      } catch (e) {
-        document.getElementById('status').innerHTML = '<b>Terjadi kesalahan:</b><br>' + e;
-        console.error(e);
-      }
-    }
-    run();
-  </script>
-</body>
+  <canvas id="wordcraft_canvas"></canvas>
+  <div id="wordcraft_loading">Loading Maktabah Zuhry Universal Studio&hellip;</div>
+<script type="module">import init from "./wordcraft-web.js"; init();</script></body>
 </html>
